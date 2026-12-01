@@ -41,3 +41,16 @@ I kept the overall layout and state structure of my App.jsx because the AI expla
 - One thing the AI got wrong and how I fixed it:
 .The AI suggested importing routing components (like BrowserRouter and Link) from react-router-dom. However, the lab sheet explicitly states that in React Router 8, everything is imported from react-router and the old react-router-dom package no longer exists.
 
+## Week 6
+- Tool(s): QWEN AI
+
+- What I asked for: 
+I used the AI to help me complete the Firestore TODOs (B2 to B5), like setting up the `onSnapshot` listeners, writing the `writeBatch` for orders, and creating the `OrderActions` component. I also asked for help moving my "Recently Viewed" personal feature from localStorage to Firestore (B6), and to help me draft the answers for the REFLECTION.md questions.
+
+
+- What I kept, changed or rejected, and why:
+I kept the core Firestore logic the AI provided, like the `subscribeToRecent` hook and the `placeOrders` batch function. However, I had to be careful with how I applied its code. I made sure to only add the new lines it suggested without letting it delete my existing file structure or my original comments.
+
+
+- One thing the AI got wrong and how I fixed it:
+When I asked it to update my `CartProvider.jsx` for the recently viewed feature, it completely rewrote the file and deleted my old code and comments instead of just adding the new lines. I had to tell it to stop deleting my original commands. Later, it gave me a snippet for `RecentlyViewed.jsx` where it changed the hook to `useRecent` but forgot to update the variable name in the `if` condition, which caused a "recentlyViewed is not defined" error until I caught it and fixed it myself.

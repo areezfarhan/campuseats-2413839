@@ -1,15 +1,29 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
+import { useAuth } from '../hooks/useAuth.js'
+import { placeOrders } from '../services/orders.js'
 import CartItem from '../components/CartItem.jsx'
 import CheckoutForm from '../components/CheckoutForm.jsx'
 
 function CartPage() {
-  const { cart, total, changeQty, removeFromCart, placeOrder } = useCart()
+  // Replaced placeOrder with clearCart
+  const { cart, total, changeQty, removeFromCart, clearCart } = useCart()
+  const { user } = useAuth()
   const navigate = useNavigate()
+  const [error, setError] = useState('')
 
-  function handlePlaceOrder(details) {
-    placeOrder(details)
-    navigate('/orders') // Go to orders page after checkout
+  
+  async function handlePlaceOrder(details) {
+    setError('')
+    try {
+      // TODO 4: await placeOrders(user, cart, details), then clearCart(), thennavigate('/orders')
+      await placeOrders(user, cart, details)
+      clearCart()
+      navigate('/orders')
+    } catch (err) {
+      setError(`Could not place the order: ${err.message}`)
+    }
   }
 
   if (cart.length === 0) {
@@ -26,7 +40,12 @@ function CartPage() {
         </ul>
         <p className="cart-total">Total: RM{total.toFixed(2)}</p>
       </div>
-      <CheckoutForm onPlaceOrder={handlePlaceOrder} />
+      
+      {/* Show error if the Firestore write fails */}
+      {error && <p className="field-error" role="alert">{error}</p>}
+      
+      {/* Pass the user's display name to prefill the form */}
+      <CheckoutForm defaultName={user?.displayName ?? ''} onPlaceOrder={handlePlaceOrder} />
     </div>
   )
 }

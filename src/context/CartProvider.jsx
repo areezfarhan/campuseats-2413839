@@ -1,12 +1,13 @@
 import { CartContext } from './cart-context.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import { useAuth } from '../hooks/useAuth.js'
+import { addRecent } from '../services/recent.js'
 
 function CartProvider({ children }) {
   const [cart, setCart] = useLocalStorage('campus-cart', [])
-  const [orders, setOrders] = useLocalStorage('campus-orders', [])
+  const { user } = useAuth()
   
   // NEW: Recently viewed state
-  const [recentlyViewed, setRecentlyViewed] = useLocalStorage('campus-recent', []) 
 
   const count = cart.reduce((sum, line) => sum + line.qty, 0)
   const total = cart.reduce((sum, line) => sum + (line.item.price * line.qty), 0)
@@ -21,10 +22,7 @@ function CartProvider({ children }) {
     })
 
     // NEW: Track the item when added to cart
-    setRecentlyViewed((prev) => {
-      const filtered = prev.filter((i) => i.id !== item.id) // Remove duplicates
-      return [item, ...filtered].slice(0, 5) // Add to top, keep max 5
-    })
+    if (user) addRecent(user.uid, item)
   }
 
   function changeQty(itemId, delta) {
@@ -38,22 +36,15 @@ function CartProvider({ children }) {
     setCart((prev) => prev.filter((line) => line.item.id !== itemId))
   }
 
-  function placeOrder(details) {
-    const newOrder = { ...details, total, items: cart, date: new Date().toISOString() }
-    setOrders((prev) => [newOrder, ...prev])
+  function clearCart() {
     setCart([])
-  }
-
-  // NEW: Function to clear the list
-  function clearRecent() {
-    setRecentlyViewed([])
   }
 
   return (
     <CartContext.Provider value={{ 
-      cart, orders, count, total, 
-      addToCart, changeQty, removeFromCart, placeOrder,
-      recentlyViewed, clearRecent // NEW: Add to context
+      cart, count, total, 
+      addToCart, changeQty, removeFromCart, clearCart,
+      // NEW: Add to context
     }}>
       {children}
     </CartContext.Provider>

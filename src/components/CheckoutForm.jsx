@@ -14,8 +14,10 @@ function validate(values){
   return errors
 }
 
-function CheckoutForm({ onPlaceOrder }){
-  const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' })
+// CHANGED: added defaultName prop
+function CheckoutForm({ defaultName = '', onPlaceOrder }){
+  // CHANGED: start state with name: defaultName
+  const [values, setValues] = useState({ name: defaultName, mahallah: '', pickupTime: '' })
   const [errors, setErrors] = useState({})
 
   function handleChange(event){

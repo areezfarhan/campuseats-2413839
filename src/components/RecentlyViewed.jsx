@@ -1,10 +1,10 @@
 import { Link } from 'react-router'
-import { useCart } from '../hooks/useCart.js'
+import { useRecent } from '../hooks/useRecent.js'
 
 function RecentlyViewed({ vendors }) {
-  const { recentlyViewed, clearRecent } = useCart()
+  const { recent, clearRecent } = useRecent()
 
-  if (recentlyViewed.length === 0) return null
+  if (recent.length === 0) return null
 
   return (
     <section style={{ marginBottom: '2rem' }}>
@@ -13,8 +13,8 @@ function RecentlyViewed({ vendors }) {
         <button type="button" className="link danger" onClick={clearRecent}>Clear</button>
       </div>
       <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-        {recentlyViewed.map((item) => {
-          const vendor = vendors.find((v) => v.menu.some((m) => m.id === item.id))
+        {recent.map((item) => {
+          const vendor = vendors.find((v) => v.id === item.vendorId)
           return (
             <Link 
               to={`/vendor/${vendor?.id}`} 
