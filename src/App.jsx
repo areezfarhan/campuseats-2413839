@@ -8,9 +8,13 @@ import OrdersPage from './pages/OrdersPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
-import {AuthProvider} from './context/AuthProvider.jsx'
+import { AuthProvider } from './context/AuthProvider.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import SeedPage from './pages/SeedPage.jsx'
+import BecomeVendorPage from './pages/BecomeVendorPage.jsx'
+import DashboardPage from './pages/DashboardPage.jsx'
+import AdminPage from './pages/AdminPage.jsx'
+import RoleRoute from './components/RoleRoute.jsx'
 
 function App() {
   return (
@@ -26,9 +30,21 @@ function App() {
               {import.meta.env.DEV && <Route path="seed" element={<SeedPage />} />}
               {/* Everything inside ProtectedRoute needs a signed-in user */}
               <Route element={<ProtectedRoute />}>
+                <Route path="become-vendor" element={<BecomeVendorPage />} />
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
               </Route>
+              <Route element={<RoleRoute roles={['vendor']} />}>
+                <Route path="dashboard" element={<DashboardPage />} />
+              </Route>
+              <Route element={<RoleRoute roles={['admin']} />}>
+                <Route path="admin" element={<AdminPage />} />
+              </Route>
+              {import.meta.env.DEV && (
+                <Route element={<RoleRoute roles={['admin']} />}>
+                  <Route path="seed" element={<SeedPage />} />
+                </Route>
+              )}
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

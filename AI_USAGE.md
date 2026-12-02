@@ -54,3 +54,17 @@ I kept the core Firestore logic the AI provided, like the `subscribeToRecent` ho
 
 - One thing the AI got wrong and how I fixed it:
 When I asked it to update my `CartProvider.jsx` for the recently viewed feature, it completely rewrote the file and deleted my old code and comments instead of just adding the new lines. I had to tell it to stop deleting my original commands. Later, it gave me a snippet for `RecentlyViewed.jsx` where it changed the hook to `useRecent` but forgot to update the variable name in the `if` condition, which caused a "recentlyViewed is not defined" error until I caught it and fixed it myself.
+
+## Week 7
+- Tool(s): QWEN AI
+
+- What I asked for: 
+I asked the AI to help me implement the Week 7 features, specifically adding user roles (admin, vendor, student), building the vendor dashboard (B3), and writing the Firestore Security Rules (B5). I also asked for help debugging why my vendor dashboard kept saying "You do not own a shop yet" even after I updated the database, and how to use the Rules Playground to take screenshots for my M2 report.
+
+
+- What I kept, changed or rejected, and why:
+I kept the core logic for the vendors.js and orders.js services, as well as the new pages like DashboardPage and AdminPage. However, I had to change a lot of the code from the lab sheet PDF because the PDF had many OCR/copy-paste errors (like extra spaces inside strings, e.g., ' admin ' instead of 'admin', and w riteBatch). I also added the vendorOwnerUid field to the orders in orders.js so that the security rules would work properly.
+
+
+- One thing the AI got wrong and how I fixed it:
+When my vendor dashboard was empty and showing "You do not own a shop yet", the AI initially thought the issue was a missing Firestore index or a security rule blocking the query. We added debug logs to the code, which revealed that the query was returning 0 documents. The actual problem was a tiny case-sensitivity typo: when I copied the UID from the Firebase console, I accidentally copied a lowercase l instead of an uppercase L. The AI helped me write the console.log statements that finally allowed me to spot the mismatch and fix it.

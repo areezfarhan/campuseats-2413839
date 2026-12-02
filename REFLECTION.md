@@ -40,3 +40,25 @@ Answer each question in 1–3 sentences, in your own words.
 = For my personal feature, the Recently Viewed items, the data is stored in a top-level collection called recent. Each document in this collection is named after the user's unique ID (uid), so the path is recent/{uid}. Inside each document, there is a single array field called items that holds up to five objects, with each object containing the item's id, name, price, and vendorId. To read this data live, my code uses the onSnapshot function inside the subscribeToRecent function in my src/services/recent.js file. The specific line of code that reads the data from the database is:
 return onSnapshot(doc(db, 'recent', uid), (snap) => onData(snap.exists() ? snap.data().items ?? [] : []), onError)
 This line listens for any changes to that specific user's document and automatically passes the items array to my React component so the UI updates in real time.
+
+# Week 7 reflection
+
+1. Copy one rule from your firestore.rules (the order or the menu rule) and explain it line by line: who is allowed, and which
+condition stops everyone else.
+
+= Here is the rule for the menu subcollection:
+
+match /vendors/{vendorId}/menu/{itemId} {
+  allow read: if true;
+  allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+}
+
+The first line (allow read: if true;) means that anyone, including unauthenticated users, can read the menu items. This is necessary so that students can view the food options to place orders. The second line restricts who can create, update, or delete menu items. It uses an || (OR) operator to allow two types of users. First, isAdmin() checks if the user's role in the database is 'admin', giving them full control. Second, it checks if the user is signedIn() AND if their unique user ID (request.auth.uid) matches the ownerUid of the parent vendor document (retrieved via the vendorOwner helper function). This ensures that only the specific vendor who owns the stall can manage their own menu, stopping everyone else.
+
+2. For users, vendors, menu and orders: who can read and who can write each one, according to your rules?
+
+= According to the security rules, the permissions for each collection are strictly defined by user roles and document ownership. For the users collection, only the specific user or an admin can read the data; users can create their own profiles as students and update their own data as long as they do not change their assigned role, while only admins can delete users. For the vendors collection, anyone can read a vendor's details if the stall is approved, though admins and the specific owner can always read it; students can create a vendor application (which must be set to unapproved), admins can delete them, and owners can update their own stall's details without changing the approval status or ownership. For the menu subcollection, reading is completely public to anyone, but only admins or the specific vendor owner have write permissions to add, update, or delete items. Finally, for the orders collection, reading is restricted to the student who placed the order, the vendor owner, or an admin; students can create new orders (which must start with a 'Received' status), vendors can update the order status, and students can update the pickup time or delete the order, but only while the status remains 'Received'.
+
+3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
+
+= Hiding buttons in React only controls the User Interface (UI); it does not secure the database. Any student can open their browser's Developer Tools (F12), inspect the Firebase configuration, and write custom JavaScript to directly call Firestore functions like updateDoc() to change a menu price. Because React runs entirely on the client's computer, a malicious user can easily bypass the hidden UI. What actually stops them is the Firestore Security Rules. These rules are deployed to Google's servers and evaluate every single read and write request in real-time. Even if a student bypasses the React UI and sends a direct request to the database, the security rules will reject it with a permission-denied error because the student's UID does not match the vendor's ownerUid.
