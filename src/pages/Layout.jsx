@@ -1,13 +1,17 @@
 import { Outlet } from 'react-router'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
+import { Suspense } from 'react'
+import { Loading } from '../components/Status.jsx'
 
 function Layout() {
   return (
     <>
       <Header />
       <main className="container">
-        <Outlet /> {/* This is where HomePage, CartPage, etc. will show up */}
+        <Suspense fallback={<Loading />}> {/* shown while a lazy page downloads */}
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </>

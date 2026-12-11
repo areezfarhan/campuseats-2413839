@@ -1,5 +1,6 @@
 import { doc, getDoc, onSnapshot, setDoc } from 'firebase/firestore'
 import { db } from '../firebase.js'
+import { addToRecentlyViewed } from '../features.js'
 
 export function subscribeToRecent(uid, onData, onError) {
   return onSnapshot(
@@ -13,7 +14,10 @@ export async function addRecent(uid, item) {
   const ref = doc(db, 'recent', uid)
   const snap = await getDoc(ref)
   const current = snap.exists() ? snap.data().items ?? [] : []
-  const next = [item, ...current.filter((i) => i.id !== item.id)].slice(0, 5)
+  
+  // USE YOUR PURE FUNCTION HERE!
+  const next = addToRecentlyViewed(current, item)
+  
   await setDoc(ref, { items: next }, { merge: true })
 }
 

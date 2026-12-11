@@ -68,3 +68,17 @@ I kept the core logic for the vendors.js and orders.js services, as well as the 
 
 - One thing the AI got wrong and how I fixed it:
 When my vendor dashboard was empty and showing "You do not own a shop yet", the AI initially thought the issue was a missing Firestore index or a security rule blocking the query. We added debug logs to the code, which revealed that the query was returning 0 documents. The actual problem was a tiny case-sensitivity typo: when I copied the UID from the Firebase console, I accidentally copied a lowercase l instead of an uppercase L. The AI helped me write the console.log statements that finally allowed me to spot the mismatch and fix it.
+
+## Week 8
+- Tool(s): QWEN AI
+
+- What I asked for: 
+I asked for help understanding how to use memo and useCallback to stop unnecessary re-renders. I also asked for help writing the pure function for my "Recently Viewed" feature and setting up the test cases for it. Later, I asked for help figuring out why my feature wasn't saving to the database.
+
+
+- What I kept, changed or rejected, and why:
+I kept the logic for the pure function and the test structures, but I typed out the actual code myself to make sure I understood it. I changed the AI's initial suggestion for saving data; it told me to use localStorage, but I adapted it to use my existing Firebase useRecent hook instead.
+
+
+- One thing the AI got wrong and how I fixed it:
+he AI initially suggested saving the "recently viewed" items directly to localStorage inside the MenuItemCard component. However, my app is already set up to use Firebase Firestore. Because of this, the UI wasn't updating. I had to ignore the localStorage advice and instead fix my firestore.rules to allow writes to the recent collection, which actually solved the problem.

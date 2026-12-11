@@ -62,3 +62,17 @@ The first line (allow read: if true;) means that anyone, including unauthenticat
 3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
 
 = Hiding buttons in React only controls the User Interface (UI); it does not secure the database. Any student can open their browser's Developer Tools (F12), inspect the Firebase configuration, and write custom JavaScript to directly call Firestore functions like updateDoc() to change a menu price. Because React runs entirely on the client's computer, a malicious user can easily bypass the hidden UI. What actually stops them is the Firestore Security Rules. These rules are deployed to Google's servers and evaluate every single read and write request in real-time. Even if a student bypasses the React UI and sends a direct request to the database, the security rules will reject it with a permission-denied error because the student's UID does not match the vendor's ownerUid.
+
+# Week 8 reflection
+
+1. List your tests. For each: what it checks, and what bug it would catch.
+
+= For Week 8, I wrote four main sets of tests. First, the validateCheckout test checks if the form rejects empty names, missing mahallahs, or pickup times outside of 7:00 am to 10:00 pm; this catches bugs where a user could submit an incomplete or invalid order. Second, the MenuItemCard test checks if the "Add to cart" button is disabled when an item is sold out, which prevents users from accidentally buying out-of-stock items. Third, the ProtectedRoute test checks if a guest is redirected to the login page, catching security bugs where unauthorized users could access private pages. Finally, my personal feature test for "Recently Viewed" checks if the list removes duplicates, puts the newest item first, and stays under 5 items; this catches a bug where the list could get infinitely long or show the same item multiple times.
+
+2. Your deployment: the steps you ran, your live URL, and one problem you hit with its fix.
+
+= To deploy, I ran firebase init hosting, set the public directory to dist, enabled the single-page app rewrite, and ran npm run deploy. My live URL is https://campuseats-2413839.web.app/. The main problem I hit was that my "Recently Viewed" feature wasn't working on the live site, and the browser console showed a "FirebaseError: Missing or insufficient permissions" error. I realized that while I had rules for my other collections, my firestore.rules file didn't have a rule for the new recent collection. I fixed this by adding a rule that allows signed-in users to read and write their own recent/{userId} document, and then I deployed the rules using firebase deploy --only firestore:rules.
+
+3. One decision from Weeks 5–8 you would make differently now, and why.
+
+= Looking back at Weeks 5 to 8, I would have planned and written my Firebase security rules much more carefully from the very beginning. In the early weeks, I focused mostly on getting the React UI and basic Firestore reads/writes to work, and I treated the security rules as an afterthought. Because of this, when I added my "Recently Viewed" feature in Week 8, the database silently blocked my app from saving data, which took a lot of time to debug. If I had mapped out all my collections (like menus, orders, and recent) and written strict, role-based rules for them in Week 5, I would have saved myself a lot of frustration. It taught me that planning the database structure and security early is just as important as building the user interface.
