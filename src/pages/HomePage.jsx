@@ -3,17 +3,22 @@ import { useCart } from '../hooks/useCart.js'
 import VendorCard from '../components/VendorCard.jsx'
 import RecentlyViewed from '../components/RecentlyViewed.jsx' // NEW
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 function HomePage() {
   const { vendors, loading, error, reload } = useVendors()
   const { addToCart } = useCart()
+  const online = useOnlineStatus()
 
   if (loading) return <Loading />
+  if (!online && vendors.length === 0) {
+    return <p className="muted">Connect once to download the menus.</p>
+  }
   if (error) return <ErrorMessage message={error} onRetry={reload} />
 
   return (
     <>
-      {}
+      { }
       <RecentlyViewed vendors={vendors} />
 
       <section>

@@ -100,3 +100,15 @@ I kept the Workbox configuration and the `ReloadPrompt` component. I changed the
 
 - One thing the AI got wrong and how I fixed it:
 The AI assumed my menu items already had real images to test the `menu-images` cache. It didn't realize the starter code only used letter tiles (`<div className="thumb">`), so the cache was empty and the test couldn't pass. I had to manually add real image URLs to `vendors.json`, re-seed the database, and update `MenuItemCard.jsx` and `RecentlyViewed.jsx` to actually render `<img>` tags before the Week 10 test would work.
+
+## Week 11
+- Tool(s): QWEN AI
+
+- What I asked for: 
+I asked how to turn on Firestore offline persistence, build the OfflineBanner using `useSyncExternalStore`, and handle offline orders so the UI doesn't freeze (queued writes). I also asked how to update `MenuManager.jsx` for offline vendor additions, and how to write the OfflineBanner unit test.
+
+- What I kept, changed or rejected, and why:
+I kept the `useOnlineStatus` hook and the `OfflineBanner` component. I changed the `placeOrders` function to return the promise instead of `await`ing it when offline, so the cart clears immediately. I also had to adapt the lab's `MenuManager` instructions because my file didn't have a `setSaving(true)` line — I used my existing state instead.
+
+- One thing the AI got wrong and how I fixed it:
+The AI initially suggested using `await batch.commit()` even when offline, which would freeze the UI. I had to correct it to return the promise without awaiting. It also initially forgot to include `includeMetadataChanges: true` in the `onSnapshot` listener, which is strictly required for `hasPendingWrites` to update the UI when an order syncs.

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
 import { authErrorMessage } from '../authErrors.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 function RegisterPage() {
     const { register } = useAuth()  // Changed: only register, no login or loginWithGoogle
@@ -13,6 +14,7 @@ function RegisterPage() {
     const [password, setPassword] = useState('')
     const [error, setError] = useState('')
     const [busy, setBusy] = useState(false)
+    const online = useOnlineStatus()  // Added: online status check
     
     async function handleSubmit(event) {
         event.preventDefault()

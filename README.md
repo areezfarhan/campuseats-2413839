@@ -30,3 +30,10 @@ https://campuseats-2413839.web.app
 | /__/auth/ (Google sign-in) | Denylist | Network only | Sign-in must hit Google's servers |
 | Menu photos (links) | menu-images | CacheFirst | Photos rarely change; saves mobile data |
 | Firestore and Auth | Not the worker | (Week 11) | Firestore has its own offline cache |
+
+## Offline checklist
+- [x] Visit home and one vendor online, go offline, reload: menus show
+- [x] Place an order offline: the cart empties and "Waiting to send" shows
+- [x] Reconnect: the label disappears and the order is in the Firestore console
+- [x] Offline, Log in and Register are disabled with a message
+- [x] Vendor adds a menu item offline: it syncs when back online

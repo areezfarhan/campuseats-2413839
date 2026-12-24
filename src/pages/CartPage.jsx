@@ -5,6 +5,7 @@ import { useAuth } from '../hooks/useAuth.js'
 import { placeOrders } from '../services/orders.js'
 import CartItem from '../components/CartItem.jsx'
 import CheckoutForm from '../components/CheckoutForm.jsx'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 function CartPage() {
   // Replaced placeOrder with clearCart
@@ -12,12 +13,19 @@ function CartPage() {
   const { user } = useAuth()
   const navigate = useNavigate()
   const [error, setError] = useState('')
+  const online = useOnlineStatus()
 
-  
+
   async function handlePlaceOrder(details) {
     setError('')
+    if (!online) {
+      // Offline: do not wait. Firestore queues it.
+      placeOrders(user, cart, details).catch((err) => console.error('Not sent:', err))
+      clearCart()
+      navigate('/orders')
+      return
+    }
     try {
-      // TODO 4: await placeOrders(user, cart, details), then clearCart(), thennavigate('/orders')
       await placeOrders(user, cart, details)
       clearCart()
       navigate('/orders')
@@ -40,10 +48,10 @@ function CartPage() {
         </ul>
         <p className="cart-total">Total: RM{total.toFixed(2)}</p>
       </div>
-      
+
       {/* Show error if the Firestore write fails */}
       {error && <p className="field-error" role="alert">{error}</p>}
-      
+
       {/* Pass the user's display name to prefill the form */}
       <CheckoutForm defaultName={user?.displayName ?? ''} onPlaceOrder={handlePlaceOrder} />
     </div>
