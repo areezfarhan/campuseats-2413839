@@ -3,6 +3,7 @@ import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import { Suspense } from 'react'
 import { Loading } from '../components/Status.jsx'
+import ReloadPrompt from '../components/ReloadPrompt.jsx'
 
 function Layout() {
   return (
@@ -14,6 +15,7 @@ function Layout() {
         </Suspense>
       </main>
       <Footer />
+      <ReloadPrompt />
     </>
   )
 }

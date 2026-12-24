@@ -12,7 +12,8 @@
                 "description": "Creamy baked sushi with prawns.",
                 "price": 7,
                 "category": "Sushi",
-                "available": true
+                "available": true,
+                "photoUrl": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400"
             },
             {
                 "id": "2413839-my-2",
@@ -20,7 +21,8 @@
                 "description": "Baked sushi with teriyaki chicken.",
                 "price": 7,
                 "category": "Sushi",
-                "available": true
+                "available": true,   
+                "photoUrl": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400"
             },
             {
                 "id": "2413839-my-3",
@@ -28,7 +30,8 @@
                 "description": "Cold, sweet, and tart lemonade.",
                 "price": 3,
                 "category": "Drinks",
-                "available": true
+                "available": true,
+                "photoUrl": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400"
             },
             {
                 "id": "2413839-my-4",

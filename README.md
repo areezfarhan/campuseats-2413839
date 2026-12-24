@@ -21,3 +21,12 @@ Vendors
 
 ## Live
 https://campuseats-2413839.web.app
+
+## Offline behaviour
+| Request | Handled by | Strategy | Why |
+|---|---|---|---|
+| App shell (HTML, JS, CSS) | Precache | Precache | Opens instantly, offline |
+| Page URLs (/, /vendor/:id) | navigateFallback | index.html | React Router draws the right page offline |
+| /__/auth/ (Google sign-in) | Denylist | Network only | Sign-in must hit Google's servers |
+| Menu photos (links) | menu-images | CacheFirst | Photos rarely change; saves mobile data |
+| Firestore and Auth | Not the worker | (Week 11) | Firestore has its own offline cache |
