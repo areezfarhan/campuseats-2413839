@@ -82,3 +82,31 @@ I kept the logic for the pure function and the test structures, but I typed out 
 
 - One thing the AI got wrong and how I fixed it:
 he AI initially suggested saving the "recently viewed" items directly to localStorage inside the MenuItemCard component. However, my app is already set up to use Firebase Firestore. Because of this, the UI wasn't updating. I had to ignore the localStorage advice and instead fix my firestore.rules to allow writes to the recent collection, which actually solved the problem.
+
+## Week 9
+- Tool(s): QWEN AI
+
+- What I asked for: 
+I asked for help setting up the web app manifest, the hand-written service worker, and the install button. Specifically, I asked how to create a manifest shortcut for my personal feature ("Recently viewed") since it is just a section on the home page, not a separate route. I also asked how to test PWA shortcuts.
+
+
+- What I kept, changed or rejected, and why:
+I kept the service worker and install prompt code exactly as generated. I changed the shortcut URL from `/recently-viewed` to `/` because my recently viewed list lives on the home page. I also changed my testing approach from Firefox to Chrome, as the AI explained that Firefox doesn't fully support PWA installation and shortcut testing.
+
+
+- One thing the AI got wrong and how I fixed it:
+The AI initially told me to set the shortcut URL to `/recently-viewed`, which caused a 404 error because I didn't have a React Router route for that path. It also didn't emphasize enough in the first attempt that I had to completely uninstall the app and clear site data in DevTools to see the updated manifest shortcut.
+
+## Week 10
+- Tool(s): QWEN AI
+
+- What I asked for: 
+I asked for help setting up the web app manifest, the hand-written service worker, and the install button. Specifically, I asked how to create a manifest shortcut for my personal feature ("Recently viewed") since it is just a section on the home page, not a separate route. I also asked how to test PWA shortcuts.
+
+
+- What I kept, changed or rejected, and why:
+I kept the service worker and install prompt code exactly as generated. I changed the shortcut URL from `/recently-viewed` to `/` because my recently viewed list lives on the home page. I also changed my testing approach from Firefox to Chrome, as the AI explained that Firefox doesn't fully support PWA installation and shortcut testing.
+
+
+- One thing the AI got wrong and how I fixed it:
+The AI initially told me to set the shortcut URL to `/recently-viewed`, which caused a 404 error because I didn't have a React Router route for that path. It also didn't emphasize enough in the first attempt that I had to completely uninstall the app and clear site data in DevTools to see the updated manifest shortcut.
